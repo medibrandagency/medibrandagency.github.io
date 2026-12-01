@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="az" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MediBrand — Həkimlər və klinikalar üçün veb-sayt, aylıq Reels çəkilişi, ağıllı NFC kartlar və klassik vizit kart paketləri. Şəffaf və konkret qiymətlər.">
+    <title>MediBrand | Həkimlər və Klinikalar üçün Rəqəmsal Həllər</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        medNavy: '#0F294A',
+                        medBlue: '#0066FF',
+                        medSky: '#EBF3FF',
+                        whatsapp: '#25D366',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#0066FF] selection:text-white">
+
+    <!-- Bildiriş (Toast) Konteyneri -->
+    <div id="toast-container" class="fixed top-24 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         1. HEADER / NAVİQASİYA MENYUSU
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Loqo: MediBrand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0066FF] to-[#0F294A] flex items-center justify-center text-white shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2v20M2 12h20" class="opacity-30"/>
+                            <path d="M4.5 12h3l2-5 4 10 2.5-5h3.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-2xl tracking-tight text-[#0F294A]">MediBrand<span class="text-[#0066FF]">.</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1">Həkim Brendinq Agentliyi</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menyusu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#paketler" class="hover:text-[#0066FF] transition-colors">Paketlər və Qiymətlər</a>
+                    <a href="#xidmetler" class="hover:text-[#0066FF] transition-colors">Tək Xidmətlər</a>
+                    <a href="#nfc-demo" class="hover:text-[#0066FF] transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[#0066FF] animate-ping"></span>
+                        Ağıllı Kart (NFC)
+                    </a>
+                    <a href="#elaqe" class="hover:text-[#0066FF] transition-colors">Sifariş Et</a>
+                </nav>
+
+                <!-- Əsas CTA Düyməsi -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="#paketler" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] shadow-lg shadow-blue-600/25 hover:-translate-y-0.5 transition-all">
+                        <span>Qiymətlərə Bax</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                </div>
+
+                <!-- Mobil Menyu Düyməsi -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-[#0F294A] hover:bg-[#EBF3FF] focus:outline-none" aria-label="Menyunu aç">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Açılan Menyu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#paketler" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-[#EBF3FF] hover:text-[#0066FF]">Paketlər və Qiymətlər</a>
+            <a href="#xidmetler" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-[#EBF3FF] hover:text-[#0066FF]">Tək Xidmətlər</a>
+            <a href="#nfc-demo" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-[#EBF3FF] hover:text-[#0066FF]">Ağıllı Kart (NFC)</a>
+            <a href="#elaqe" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-[#EBF3FF] hover:text-[#0066FF]">Sifariş Et</a>
+            <div class="pt-3 border-t border-slate-100">
+                <a href="#paketler" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-sm font-bold text-white bg-[#0066FF]">
+                    Paketlər və Qiymətlər
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO BÖLMƏSİ
+    ====================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#EBF3FF]/70 via-white to-white pt-12 pb-20 lg:pt-20 lg:pb-24">
+        <div class="absolute -top-24 right-0 w-[500px] h-[500px] bg-[#0066FF]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Sol Mətn Hissəsi -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EBF3FF] border border-blue-200 text-[#0F294A] text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-[#0066FF]"></span>
+                        <span>MediBrand • Gizli Ödənişsiz, Şəffaf və Sabit Qiymətlər</span>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-[#0F294A] leading-[1.15] tracking-tight mb-6">
+                        Həkimlik nüfuzunuzu <span class="text-[#0066FF]">hazır rəqəmsal paketlərlə</span> zirvəyə daşıyın
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        "Qiymət üçün DM yazın" dövrü bitdi. Şəxsi veb-sayt, aylıq 6 Reels çəkilişi, 20 ədəd Ağıllı NFC kart və klassik vizit kartlar — bazar dəyərindən 45%-dək daha sərfəli sabit paketlərlə.
+                    </p>
+
+                    <!-- Konkret Qiymət və Sifariş Düymələri -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#paketler" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-base font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] shadow-xl shadow-blue-600/25 hover:-translate-y-0.5 transition-all">
+                            <span>Paketləri və Qiymətləri Gör (120 AZN-dən)</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+
+                        <a href="https://wa.me/994500000000?text=Salam%20MediBrand,%20həkimlər%20üçün%20hazır%20rəqəmsal%20paketlər%20barədə%20sifariş%20vermək%20istəyirəm." target="_blank" rel="noopener noreferrer" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-xl shadow-green-500/20 hover:-translate-y-0.5 transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>WhatsApp ilə Sifariş</span>
+                        </a>
+                    </div>
+
+                    <!-- Güvən Göstəriciləri -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 pt-6 border-t border-slate-200/80 text-xs sm:text-sm font-semibold text-[#0F294A]">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center">✓</span>
+                            <span>Sabit və Şəffaf Qiymətlər</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center">✓</span>
+                            <span>Aylıq Texniki Sayt Dəstəyi</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center">✓</span>
+                            <span>5-7 İş Gününə Tam Təhvil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Vizual Kart Vitrini -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md bg-[#0F294A] rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-blue-900/50">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0066FF]/30 text-sky-200 border border-blue-400/30">
+                                NFC Smart Medical Card
+                            </span>
+                            <span class="text-xs text-slate-400 font-mono">MEDIBRAND VIP</span>
+                        </div>
+
+                        <!-- Fiziki NFC Kart Maketi -->
+                        <div class="rounded-2xl bg-gradient-to-tr from-[#0066FF] via-blue-600 to-sky-500 p-6 shadow-xl mb-6 relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/15 blur-lg"></div>
+                            <div class="flex justify-between items-start mb-8">
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-widest text-blue-100 font-semibold">Kardioloq • Mərkəzi Klinika</p>
+                                    <h3 class="font-heading text-xl font-extrabold text-white mt-1">Dr. Rəşad Əliyev</h3>
+                                </div>
+                                <svg class="w-7 h-7 text-white/90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-blue-50">
+                                <span>drrashadaliyev.az</span>
+                                <span class="bg-white/20 px-2.5 py-1 rounded-lg font-semibold">Telefona toxundurun</span>
+                            </div>
+                        </div>
+
+                        <!-- Tam Paket Özəllikləri -->
+                        <div class="space-y-2.5 text-sm">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="font-medium text-slate-200">Şəxsi Sayt + Aylıq Texniki Dəstək</span>
+                                <span class="text-xs font-bold text-[#25D366]">Daxildir ✓</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="font-medium text-slate-200">Aylıq 6 Reels Video Çəkiliş & Montaj</span>
+                                <span class="text-xs font-bold text-[#25D366]">Daxildir ✓</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="font-medium text-slate-200">20 ədəd NFC Kart + 50 Vizit Kart</span>
+                                <span class="text-xs font-bold text-sky-300">Hamısı 350 AZN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PAKETLƏR BÖLMƏSİ (ƏN BAHALI / TAM PAKET ƏN ÖNDƏ!)
+    ====================================================================== -->
+    <section id="paketler" class="py-20 bg-[#EBF3FF]/60 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0066FF] bg-white px-4 py-1.5 rounded-full border border-blue-100">2026 Aktual Bazar Qiymətlərinə Uyğun Paketlər</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F294A] mt-4 mb-4">
+                    Həkimlər üçün Şəffaf və Sabit Qiymət Paketləri
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Bakı bazarında ayrıca sifariş etdikdə 750+ AZN tutan xidmətləri MediBrand paketləri ilə yarı qiymətinə əldə edin.
+                </p>
+            </div>
+
+            <!-- Bazar Müqayisəsi Məlumat Paneli -->
+            <div class="max-w-4xl mx-auto mb-14 bg-white rounded-2xl p-4 sm:p-5 border border-blue-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] font-extrabold flex items-center justify-center shrink-0">%</span>
+                    <div>
+                        <p class="font-bold text-[#0F294A]">Bazar Araşdırması Müqayisəsi (2026):</p>
+                        <p class="text-slate-500">Bakıda tək veb-sayt 250–500 AZN, 6 Reels 300+ AZN, 1 ədəd NFC kart 25–35 AZN təşkil edir.</p>
+                    </div>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 shrink-0">
+                    Paketlərdə 45%-ə qədər qənaət
+                </span>
+            </div>
+
+            <!-- 3 Sütunlu Paketlər Grid-i: Ən bahalı / Tam Paket 1-ci sırada! -->
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- 1-Cİ PAKET (ƏN ÖNDƏ): TAM PAKET — 350 AZN -->
+                <div class="rounded-3xl p-8 bg-[#0F294A] text-white shadow-2xl shadow-blue-950/30 border-2 border-[#0066FF] relative flex flex-col justify-between lg:-translate-y-2">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#0066FF] text-white text-xs font-extrabold uppercase tracking-wider shadow-md whitespace-nowrap">
+                        VIP Tam Paket • Ən Yüksək Qənaət
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mt-2 mb-3">
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-sky-300 bg-white/10 px-3 py-1 rounded-full">360° Həkim Brendinqi</span>
+                            <span class="text-xs line-through text-slate-400 font-semibold">Bazar dəyəri: 780 AZN</span>
+                        </div>
+
+                        <h3 class="font-heading text-2xl font-extrabold text-white mb-2">Tam Paket (All-in-One)</h3>
+                        
+                        <!-- Konkret Qiymət Bloku -->
+                        <div class="flex items-baseline gap-2 my-4 pb-4 border-b border-white/15">
+                            <span class="font-heading text-4xl sm:text-5xl font-extrabold text-white">350</span>
+                            <span class="text-lg font-bold text-sky-300">AZN</span>
+                            <span class="text-xs text-blue-200/80 ml-1">/ tam paket</span>
+                        </div>
+
+                        <p class="text-sm text-blue-100/85 mb-6">
+                            Klinika və ya şəxsi qəbulu olan həkimlər üçün sayt, sosial media və fiziki kartların tam birləşmiş həlli.
+                        </p>
+                        
+                        <ul class="space-y-3.5 text-sm text-blue-50 mb-8">
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#25D366] font-bold shrink-0">✓</span>
+                                <span><strong>Şəxsi Həkim Veb-Saytı</strong> (Mobil uyğun, SEO və WhatsApp qəbul)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#25D366] font-bold shrink-0">✓</span>
+                                <span><strong>Aylıq 6 ədəd Reels</strong> (Ssenari, çəkiliş və peşəkar montaj)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#25D366] font-bold shrink-0">✓</span>
+                                <span><strong>20 ədəd Ağıllı NFC Kart</strong> (Fərdi dizayn + rəqəmsal profil)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#25D366] font-bold shrink-0">✓</span>
+                                <span><strong>50 ədəd Klassik Premium Vizit Kart</strong></span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#25D366] font-bold shrink-0">✓</span>
+                                <span><strong>Aylıq Texniki Sayt Dəstəyi</strong> (Məlumat yenilənməsi və nəzarət)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServiceAndScroll('Tam Paket (Sayt + 6 Reels + 20 NFC + 50 Vizit Kart + Texniki Dəstək) — 350 AZN')" class="w-full py-4 px-6 rounded-xl text-sm font-bold text-white bg-[#0066FF] hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-all">
+                        Tam Paketi Sifariş Et — 350 AZN
+                    </button>
+                </div>
+
+                <!-- 2-Cİ PAKET: RƏQƏMSAL BÖYÜMƏ PAKETİ — 250 AZN -->
+                <div class="rounded-3xl p-8 bg-white border-2 border-blue-200 shadow-lg flex flex-col justify-between relative">
+                    <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-blue-200 text-[11px] font-extrabold uppercase tracking-wider">
+                        Populyar Seçim
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#0066FF] bg-[#EBF3FF] px-3 py-1 rounded-full">Sayt + Video</span>
+                            <span class="text-xs line-through text-slate-400 font-semibold">Bazar dəyəri: 520 AZN</span>
+                        </div>
+
+                        <h3 class="font-heading text-2xl font-extrabold text-[#0F294A] mb-2">Rəqəmsal Böyümə Paketi</h3>
+                        
+                        <!-- Konkret Qiymət Bloku -->
+                        <div class="flex items-baseline gap-2 my-4 pb-4 border-b border-slate-100">
+                            <span class="font-heading text-4xl sm:text-5xl font-extrabold text-[#0F294A]">250</span>
+                            <span class="text-lg font-bold text-[#0066FF]">AZN</span>
+                            <span class="text-xs text-slate-500 ml-1">/ paket</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 mb-6">
+                            Onlayn pasiyent axınını gücləndirmək və həm Google-da, həm də Instagram-da aktiv görünmək istəyən həkimlər üçün.
+                        </p>
+                        
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span><strong>Şəxsi Həkim Veb-Saytı</strong> (Sürətli, mobil uyğun dizayn)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span><strong>Aylıq 6 ədəd Reels</strong> (Tibbi mövzularda çəkiliş və montaj)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span><strong>Google Xəritə</strong> klinika ünvanı inteqrasiyası</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span><strong>Aylıq Texniki Sayt Dəstəyi</strong> daxildir</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServiceAndScroll('Rəqəmsal Böyümə Paketi (Sayt + 6 Reels + Texniki Dəstək) — 250 AZN')" class="w-full py-3.5 px-6 rounded-xl text-sm font-bold text-white bg-[#0F294A] hover:bg-[#0066FF] transition-all">
+                        Bu Paketi Seç — 250 AZN
+                    </button>
+                </div>
+
+                <!-- 3-CÜ PAKET: BAŞLANĞIC KART PAKETİ — 120 AZN -->
+                <div class="rounded-3xl p-8 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Başlanğıc</span>
+                            <span class="text-xs line-through text-slate-400 font-semibold">Bazar dəyəri: 210 AZN</span>
+                        </div>
+
+                        <h3 class="font-heading text-2xl font-extrabold text-[#0F294A] mb-2">Başlanğıc Kart Paketi</h3>
+                        
+                        <!-- Konkret Qiymət Bloku -->
+                        <div class="flex items-baseline gap-2 my-4 pb-4 border-b border-slate-100">
+                            <span class="font-heading text-4xl sm:text-5xl font-extrabold text-[#0F294A]">120</span>
+                            <span class="text-lg font-bold text-[#0066FF]">AZN</span>
+                            <span class="text-xs text-slate-500 ml-1">/ birdəfəlik</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 mb-6">
+                            Konfranslarda və qəbullarda müasir rəqəmsal vizit kartla peşəkar ilk təəssürat yaratmaq istəyənlər üçün.
+                        </p>
+                        
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span><strong>5 ədəd Ağıllı NFC Kart</strong> (Şəxsi ad və loqo ilə)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span><strong>100 ədəd</strong> Klassik Premium Vizit Kart</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span>Rəqəmsal Profil Səhifəsi (Limitsiz yeniləmə)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-[#0066FF] font-bold shrink-0">✓</span>
+                                <span>Bir toxunuşla WhatsApp, Ünvan və Kontakt saxlama</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServiceAndScroll('Başlanğıc Kart Paketi (5 NFC Kart + 100 Vizit Kart) — 120 AZN')" class="w-full py-3.5 px-6 rounded-xl text-sm font-bold text-[#0066FF] bg-[#EBF3FF] hover:bg-[#0066FF] hover:text-white transition-all">
+                        Bu Paketi Seç — 120 AZN
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TƏK XİDMƏTLƏR VƏ BAZAR QİYMƏTLƏRİ (4 KART)
+    ====================================================================== -->
+    <section id="xidmetler" class="py-20 bg-white border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0066FF] bg-[#EBF3FF] px-4 py-1.5 rounded-full">Fərdi Sifariş Seçimləri</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F294A] mt-4 mb-4">
+                    Xidmətlərimizi Tək-Tək də Sifariş Edə Bilərsiniz
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Paketlərdən əlavə olaraq hər bir rəqəmsal və çap xidmətini sabit bazar qiymətləri ilə sifariş etmək mümkündür.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Kart 1: Ağıllı NFC Vizit Kartı -->
+                <div class="bg-slate-50/70 rounded-3xl p-7 border border-slate-200/90 hover:border-[#0066FF] hover:bg-white shadow-sm hover:shadow-xl hover:shadow-blue-900/10 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EBF3FF] text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01M9 8.5a4.5 4.5 0 016 0M10.5 11a2.5 2.5 0 013 0"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-extrabold text-[#0066FF] bg-[#EBF3FF] px-3 py-1 rounded-xl">25 AZN / ədəd</span>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-[#0F294A] mb-3">Ağıllı NFC Vizit Kartı</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Telefona toxundurmaqla açılan rəqəmsal profil, bir kliklə kontakta əlavə etmə, ünvan və sosial media keçidləri. (Say çoxaldıqca endirim tətbiq olunur).
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center gap-2">
+                        <a href="#nfc-demo" class="flex-1 text-center py-2.5 px-3 rounded-xl text-xs font-bold text-[#0066FF] bg-[#EBF3FF] hover:bg-blue-100 transition-colors">
+                            Canlı Demo
+                        </a>
+                        <button onclick="selectServiceAndScroll('Ağıllı NFC Vizit Kartı — 25 AZN / ədəd')" class="flex-1 text-center py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-[#0F294A] hover:bg-[#0066FF] transition-colors">
+                            Sifariş Et
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kart 2: Sadə və Premium Vizit Kart -->
+                <div class="bg-slate-50/70 rounded-3xl p-7 border border-slate-200/90 hover:border-[#0066FF] hover:bg-white shadow-sm hover:shadow-xl hover:shadow-blue-900/10 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EBF3FF] text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-extrabold text-[#0066FF] bg-[#EBF3FF] px-3 py-1 rounded-xl">25 AZN / 100 əd</span>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-[#0F294A] mb-3">Klassik Premium Vizit Kart</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Həkim statusunuza uyğun minimalist dizayn, 350 qr mat laminasiyalı yüksək keyfiyyətli çap texnologiyası.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70">
+                        <button onclick="selectServiceAndScroll('Klassik Premium Vizit Kart (100 ədəd) — 25 AZN')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#0F294A] hover:bg-[#0066FF] transition-colors">
+                            Sifariş Et — 25 AZN
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kart 3: Həkimlər üçün Veb-Sayt -->
+                <div class="bg-slate-50/70 rounded-3xl p-7 border border-slate-200/90 hover:border-[#0066FF] hover:bg-white shadow-sm hover:shadow-xl hover:shadow-blue-900/10 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EBF3FF] text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="20" x2="9" y2="9"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-extrabold text-[#0066FF] bg-[#EBF3FF] px-3 py-1 rounded-xl">180 AZN</span>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-[#0F294A] mb-3">Həkimlər üçün Veb-Sayt</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Pasiyentlərin sizi Google-da rahat tapması, xidmətlərinizlə tanış olması və WhatsApp üzərindən onlayn növbə götürməsi üçün sürətli sayt.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70">
+                        <button onclick="selectServiceAndScroll('Həkimlər üçün Şəxsi Veb-Sayt — 180 AZN')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#0F294A] hover:bg-[#0066FF] transition-colors">
+                            Sifariş Et — 180 AZN
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kart 4: Aylıq 6 Reels Video Çəkilişi -->
+                <div class="bg-slate-50/70 rounded-3xl p-7 border border-slate-200/90 hover:border-[#0066FF] hover:bg-white shadow-sm hover:shadow-xl hover:shadow-blue-900/10 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EBF3FF] text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-extrabold text-[#0066FF] bg-[#EBF3FF] px-3 py-1 rounded-xl">160 AZN / ay</span>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-[#0F294A] mb-3">Aylıq 6 Reels Çəkilişi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Pasiyent güvəni qazandıran tibbi mövzuların seçilməsi, klinikada peşəkar video çəkiliş, altyazılı dinamik montaj və paylaşım dəstəyi.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70">
+                        <button onclick="selectServiceAndScroll('Aylıq 6 Reels Video Çəkilişi — 160 AZN')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#0F294A] hover:bg-[#0066FF] transition-colors">
+                            Sifariş Et — 160 AZN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. İNTERAKTİV CANLI NFC AĞILLI KART DEMOSU
+    ====================================================================== -->
+    <section id="nfc-demo" class="py-20 bg-slate-50/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Sol Tərəf: İzahat -->
+                <div class="lg:col-span-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0066FF] bg-[#EBF3FF] px-4 py-1.5 rounded-full">İnteraktiv Demo</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F294A] mt-4 mb-5">
+                        Ağıllı Kartı Canlı Sınayın
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+                        Tibbi konfranslarda, klinika qəbulunda və ya gündəlik görüşlərdə kağız kartların itməsi probleminə son qoyun. Kartınızı pasiyentin telefonuna yaxınlaşdırdığınız an bütün məlumatlarınız ekranda açılır. Sağdakı telefon ekranındakı düymələrə klikləyərək canlı sınayın!
+                    </p>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-[#0066FF] text-white flex items-center justify-center font-bold shrink-0">✓</span>
+                            <span class="font-bold text-[#0F294A] text-sm sm:text-base">Tətbiq yükləməyə ehtiyac yoxdur</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-[#0066FF] text-white flex items-center justify-center font-bold shrink-0">✓</span>
+                            <span class="font-bold text-[#0F294A] text-sm sm:text-base">Məlumatları istənilən vaxt yeniləyin</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-[#0066FF] text-white flex items-center justify-center font-bold shrink-0">✓</span>
+                            <span class="font-bold text-[#0F294A] text-sm sm:text-base">Bir toxunuşla WhatsApp, Ünvan və vCard Kontakt</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="selectServiceAndScroll('Tam Paket (Sayt + 6 Reels + 20 NFC + 50 Vizit Kart + Texniki Dəstək) — 350 AZN')" class="inline-flex items-center gap-2 px-7 py-4 rounded-2xl text-sm font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] shadow-lg shadow-blue-600/20 transition-all">
+                        <span>20 ədəd NFC Kart Daxil Tam Paketi Seç (350 AZN)</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Sağ Tərəf: İnteraktiv Smartfon Maketi -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="w-full max-w-[360px] rounded-[42px] bg-[#0F294A] p-3.5 shadow-2xl border-4 border-slate-800 relative">
+                        <div class="w-28 h-5 bg-[#0F294A] rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20"></div>
+                        
+                        <div class="bg-white rounded-[32px] overflow-hidden">
+                            <!-- Üst Banner -->
+                            <div class="h-28 bg-gradient-to-r from-[#0F294A] via-[#0066FF] to-blue-500 p-4 flex justify-end items-start">
+                                <span class="text-[10px] font-bold text-white bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full mt-2">
+                                    MediBrand Verified
+                                </span>
+                            </div>
+
+                            <!-- Həkim Profil Məlumatları -->
+                            <div class="px-5 pb-6 text-center relative">
+                                <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#0066FF] to-[#0F294A] p-1 mx-auto -mt-10 shadow-lg">
+                                    <img src="https://placehold.co/160x160/0066FF/ffffff?text=Dr.+R%C9%99%C5%9Fad" 
+                                         onerror="this.src='https://placehold.co/160x160/0F294A/ffffff?text=DR'"
+                                         alt="Dr. Rəşad Əliyev" 
+                                         class="w-full h-full object-cover rounded-xl bg-slate-100">
+                                </div>
+
+                                <h3 class="font-heading font-extrabold text-lg text-[#0F294A] mt-3">Dr. Rəşad Əliyev</h3>
+                                <p class="text-xs font-bold text-[#0066FF]">Kardioloq — Mərkəzi Klinika</p>
+                                <p class="text-[11px] text-slate-500 mt-1">Bakı ş., Parlament pr. 76</p>
+
+                                <!-- İnteraktiv Tab Düymələri -->
+                                <div class="grid grid-cols-3 gap-2 my-4">
+                                    <button onclick="switchDemoTab('whatsapp')" id="tab-whatsapp" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-[#EBF3FF] text-[#0066FF] border border-blue-200 transition-all">
+                                        WhatsApp
+                                    </button>
+                                    <button onclick="switchDemoTab('unvan')" id="tab-unvan" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-[#EBF3FF] transition-all">
+                                        Klinika Ünvanı
+                                    </button>
+                                    <button onclick="switchDemoTab('qebul')" id="tab-qebul" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-[#EBF3FF] transition-all">
+                                        Onlayn Qəbul
+                                    </button>
+                                </div>
+
+                                <!-- Dinamik Məlumat Qutusu -->
+                                <div id="demo-tab-content" class="p-3.5 rounded-2xl bg-[#EBF3FF]/70 border border-blue-100 text-left mb-4">
+                                    <div class="text-xs font-bold text-[#0F294A]">Birbaşa WhatsApp Xətti</div>
+                                    <div class="text-[11px] text-slate-600 mt-0.5">+994 50 000 00 00 — Asistentlə dərhal əlaqə saxlayın.</div>
+                                </div>
+
+                                <!-- Real .vcf Kontakt Yükləmə Düyməsi -->
+                                <button onclick="downloadDemoVCard()" class="w-full py-3.5 px-4 rounded-xl bg-[#0F294A] hover:bg-[#0066FF] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all">
+                                    <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                                    <span>Kontakta Əlavə Et (.vcf)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SİFARİŞ FORMU (KONKRET PAKET SEÇİMİ VƏ WHATSAPP İNTEQRASİYASI)
+    ====================================================================== -->
+    <section id="elaqe" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-[#0F294A] rounded-[36px] p-6 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-[#0066FF]/25 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-12 gap-12 items-center relative">
+                    <!-- Sol Məlumat -->
+                    <div class="lg:col-span-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-300 bg-white/10 px-3.5 py-1.5 rounded-full mb-4">
+                            Sürətli Sifariş
+                        </span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold leading-tight mb-5">
+                            Seçdiyiniz Paketi Rəsmiləşdirin
+                        </h2>
+                        <p class="text-blue-100/80 text-base leading-relaxed mb-8">
+                            Paketi seçib məlumatlarınızı göndərin — komandamız 30 dəqiqə ərzində sizinlə əlaqə saxlayaraq NFC kart dizaynınızı və çəkiliş qrafikini təsdiqləyəcək.
+                        </p>
+
+                        <a href="https://wa.me/994500000000?text=Salam%20MediBrand,%20paketlərdən%20birini%20sifariş%20etmək%20istəyirəm." target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-lg transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>WhatsApp ilə Birbaşa Sifariş</span>
+                        </a>
+                    </div>
+
+                    <!-- Sağ Müraciət Formu -->
+                    <div class="lg:col-span-7">
+                        <form id="lead-form" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="fullName" class="block text-xs font-bold text-[#0F294A] mb-1.5">Ad və Soyadınız *</label>
+                                    <input type="text" id="fullName" required placeholder="məs: Dr. Aysel Məmmədova"
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#0066FF] focus:bg-white focus:outline-none text-sm transition-colors">
+                                </div>
+                                <div>
+                                    <label for="specialty" class="block text-xs font-bold text-[#0F294A] mb-1.5">İxtisasınız *</label>
+                                    <input type="text" id="specialty" required placeholder="məs: Stomatoloq, Cərrah"
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#0066FF] focus:bg-white focus:outline-none text-sm transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold text-[#0F294A] mb-1.5">Telefon / WhatsApp nömrəniz *</label>
+                                    <input type="tel" id="phone" required placeholder="050 000 00 00"
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#0066FF] focus:bg-white focus:outline-none text-sm transition-colors">
+                                </div>
+                                <div>
+                                    <label for="serviceDropdown" class="block text-xs font-bold text-[#0F294A] mb-1.5">Seçdiyiniz Paket / Xidmət</label>
+                                    <select id="serviceDropdown" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#0066FF] focus:bg-white focus:outline-none text-sm font-semibold text-[#0F294A] transition-colors">
+                                        <option value="Tam Paket (Sayt + 6 Reels + 20 NFC + 50 Vizit Kart + Texniki Dəstək) — 350 AZN" selected>Tam Paket (Sayt + 6 Reels + 20 NFC + 50 Vizit Kart) — 350 AZN</option>
+                                        <option value="Rəqəmsal Böyümə Paketi (Sayt + 6 Reels + Texniki Dəstək) — 250 AZN">Rəqəmsal Böyümə Paketi (Sayt + 6 Reels) — 250 AZN</option>
+                                        <option value="Başlanğıc Kart Paketi (5 NFC Kart + 100 Vizit Kart) — 120 AZN">Başlanğıc Kart Paketi (5 NFC + 100 Vizit Kart) — 120 AZN</option>
+                                        <option value="Həkimlər üçün Şəxsi Veb-Sayt — 180 AZN">Tək Veb-Sayt — 180 AZN</option>
+                                        <option value="Aylıq 6 Reels Video Çəkilişi — 160 AZN">Aylıq 6 Reels Çəkilişi — 160 AZN</option>
+                                        <option value="Ağıllı NFC Vizit Kartı — 25 AZN / ədəd">Ağıllı NFC Vizit Kartı — 25 AZN / ədəd</option>
+                                        <option value="Klassik Premium Vizit Kart (100 ədəd) — 25 AZN">Klassik Premium Vizit Kart (100 ədəd) — 25 AZN</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="note" class="block text-xs font-bold text-[#0F294A] mb-1.5">Qeydiniz</label>
+                                <textarea id="note" rows="3" placeholder="Klinika adı və ya əlavə istəklərinizi qeyd edə bilərsiniz..."
+                                          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#0066FF] focus:bg-white focus:outline-none text-sm transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl text-base font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] shadow-lg shadow-blue-600/25 transition-all">
+                                Sifarişi Təsdiqlə
+                            </button>
+
+                            <!-- Təsdiq və Birbaşa WhatsApp Göndəriş Qutusu -->
+                            <div id="form-success-box" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm text-center space-y-3">
+                                <p class="font-bold">Sifariş müraciətiniz qəbul edildi! Komandamız tezliklə sizinlə əlaqə saxlayacaq.</p>
+                                <a id="whatsapp-direct-order" href="#" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold shadow transition-all">
+                                    <span>Sifarişi Dərhal WhatsApp-da Göndər</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. ÜZƏN WHATSAPP DÜYMƏSİ (SAĞ AŞAĞI)
+    ====================================================================== -->
+    <div class="fixed bottom-6 right-6 z-40 flex items-center gap-3 group">
+        <span class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-[#0F294A] text-white text-xs font-bold shadow-lg border border-blue-900/40 group-hover:scale-105 transition-transform">
+            Suallarınız var? Yazın
+        </span>
+        <a href="https://wa.me/994500000000?text=Salam%20MediBrand,%20paketlər%20və%20qiymətlər%20haqqında%20sualım%20var%20idi." target="_blank" rel="noopener noreferrer"
+           aria-label="WhatsApp ilə yazın"
+           class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl shadow-green-500/40 flex items-center justify-center hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        </a>
+    </div>
+
+    <!-- =====================================================================
+         8. FOOTER (ALT HİSSƏ)
+    ====================================================================== -->
+    <footer class="bg-[#0F294A] text-slate-300 py-10 border-t border-blue-900/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="font-heading font-extrabold text-xl text-white">MediBrand<span class="text-[#0066FF]">.</span></span>
+                <span class="text-xs text-slate-400">| Həkimlər və Klinikalar üçün Rəqəmsal Agentlik</span>
+            </div>
+            <p class="text-xs text-slate-400 text-center">
+                &copy; 2026 MediBrand. Bütün hüquqlar qorunur.
+            </p>
+            <div class="flex items-center gap-5 text-xs font-semibold">
+                <a href="#paketler" class="hover:text-white transition-colors">Paketlər</a>
+                <a href="#xidmetler" class="hover:text-white transition-colors">Tək Xidmətlər</a>
+                <a href="#nfc-demo" class="hover:text-white transition-colors">Ağıllı Kart</a>
+                <a href="#elaqe" class="hover:text-white transition-colors">Sifariş Et</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT (İNTERAKTİV FUNKSİYALAR)
+    ====================================================================== -->
+    <script>
+        // Mobil menyu açılıb-bağlanması
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Bildiriş (Toast) funksiyası
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-3 bg-[#0F294A] text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-[#0066FF] text-xs sm:text-sm font-semibold transform transition-all duration-300 -translate-y-3 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2.5 h-2.5 rounded-full bg-[#25D366] shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('-translate-y-3', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('-translate-y-3', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Smartfon NFC demosu daxilində tab dəyişdirmə
+        function switchDemoTab(tabKey) {
+            const contentBox = document.getElementById('demo-tab-content');
+            const tabs = ['whatsapp', 'unvan', 'qebul'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab-' + t);
+                if (t === tabKey) {
+                    btn.className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-[#EBF3FF] text-[#0066FF] border border-blue-200 transition-all';
+                } else {
+                    btn.className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-[#EBF3FF] transition-all';
+                }
+            });
+
+            if (tabKey === 'whatsapp') {
+                contentBox.innerHTML = `
+                    <div class="text-xs font-bold text-[#0F294A]">Birbaşa WhatsApp Xətti</div>
+                    <div class="text-[11px] text-slate-600 mt-0.5">+994 50 000 00 00 — Asistentlə dərhal əlaqə saxlayın.</div>
+                `;
+                showToast('WhatsApp bölməsi aktivləşdirildi');
+            } else if (tabKey === 'unvan') {
+                contentBox.innerHTML = `
+                    <div class="text-xs font-bold text-[#0F294A]">Mərkəzi Klinika (Kardiologiya Şöbəsi)</div>
+                    <div class="text-[11px] text-slate-600 mt-0.5">Parlament pr. 76 — Google Xəritədə marşrut açıldı.</div>
+                `;
+                showToast('Klinika ünvanı göstərildi');
+            } else if (tabKey === 'qebul') {
+                contentBox.innerHTML = `
+                    <div class="text-xs font-bold text-[#0F294A]">Onlayn Qəbul Təqvimi</div>
+                    <div class="text-[11px] text-slate-600 mt-0.5">Bazar ertəsi – Şənbə, 09:00 - 18:00 arası növbə götürün.</div>
+                `;
+                showToast('Onlayn qəbul cədvəli açıldı');
+            }
+        }
+
+        // Real vCard (.vcf) faylı yaradıb yükləmək
+        function downloadDemoVCard() {
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Əliyev;Rəşad;;;Dr.',
+                'FN:Dr. Rəşad Əliyev (MediBrand NFC)',
+                'ORG:Mərkəzi Klinika',
+                'TITLE:Kardioloq',
+                'TEL;TYPE=CELL,VOICE:+994500000000',
+                'ADR;TYPE=WORK:;;Parlament pr. 76;Bakı;;AZ1000;Azərbaycan',
+                'URL:https://medibrand.az',
+                'END:VCARD'
+            ].join('\n');
+
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Dr_Resad_Eliyev_MediBrand.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('Dr. Rəşad Əliyev kontakt faylı (.vcf) yükləndi!');
+        }
+
+        // Paket və ya xidmət düyməsinə basdıqda formda avtomatik seçib aşağı sürüşdürmək
+        function selectServiceAndScroll(serviceValue) {
+            const dropdown = document.getElementById('serviceDropdown');
+            const contactSection = document.getElementById('elaqe');
+
+            for (let i = 0; i < dropdown.options.length; i++) {
+                if (dropdown.options[i].value === serviceValue) {
+                    dropdown.selectedIndex = i;
+                    break;
+                }
+            }
+
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            showToast(`"${serviceValue}" seçildi.`);
+        }
+
+        // Form göndərilməsi və WhatsApp mesaj linkinin hazırlanması
+        document.getElementById('lead-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const specialty = document.getElementById('specialty').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const selectedService = document.getElementById('serviceDropdown').value;
+            const note = document.getElementById('note').value.trim();
+
+            const waMessage = `Salam MediBrand! Yeni sifariş müraciəti:\n• Ad/Soyad: ${fullName}\n• İxtisas: ${specialty}\n• Telefon: ${phone}\n• Seçilən paket: ${selectedService}${note ? `\n• Qeyd: ${note}` : ''}`;
+            const waLink = document.getElementById('whatsapp-direct-order');
+            waLink.href = `https://wa.me/994500000000?text=${encodeURIComponent(waMessage)}`;
+
+            const successBox = document.getElementById('form-success-box');
+            successBox.classList.remove('hidden');
+            showToast(`Təşəkkür edirik, ${fullName}! Sifarişiniz qeydə alındı.`);
+        });
+    </script>
+</body>
+</html>
